@@ -3,18 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nooker — privacy</title>
+<title>Nooker — privacy and web reading</title>
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#222}</style>
 </head>
 <body>
 <h1>Nooker</h1>
-<p>Nooker is the Slack bot for the Northeastern University Club Running team. It posts event, results and photo threads in the club's Slack workspace.</p>
+<p>Nooker is the Slack bot for the Northeastern University Club Running team. It posts event, results and photo threads in the club's Slack workspace, and reads public race-results pages to find the club's results (see <a href="#websites">below</a>).</p>
 
 <h2>Privacy policy</h2>
 <p>Nooker signs in to Google with one account only: the club's own Gmail account. It does not ask anyone else to sign in, and it is not offered to the public.</p>
 <p>With that access, Nooker reads the club's Events sheet and files event photos into existing folders in the club's Google Drive. It does not read, share or change anything else, and it does not sell or pass on any data.</p>
 <p>Google user data that Nooker uses stays in the club's own Google Drive and Slack workspace. Its credentials are stored as encrypted secrets and are used only to run Nooker's scheduled jobs.</p>
 <p>The club can remove Nooker's access at any time from the Google account's security settings.</p>
+
+<h2 id="websites">For website owners</h2>
+<p>If <code>Nooker/1.0</code> is in your logs, Nooker was looking for the results of a race the club ran. It reads a handful of public results pages or PDFs per meet, picks out the club's own runners, and posts a short shoutout for up to three of them in the club's private Slack. Only those runners' rows are sent to Anthropic's Claude API to write it. It doesn't republish results or keep copies of pages.</p>
+<ul>
+<li>It always names itself and never poses as a browser, signs in, or calls a site's API.</li>
+<li>It obeys <code>robots.txt</code> and <code>Crawl-delay</code> (token <code>Nooker</code>).</li>
+<li>It doesn't read sites whose terms of use forbid automated access.</li>
+<li>A link a club officer posts by hand is opened at their request without checking <code>robots.txt</code>, unless the file names Nooker or the site's terms forbid bots.</li>
+</ul>
+<p>To opt out, add <code>User-agent: Nooker</code> / <code>Disallow: /</code> to your <code>robots.txt</code>, or open an issue below.</p>
 
 <h2>Contact</h2>
 <p>Questions: open an issue at <a href="https://github.com/swbehan/swbehan.github.io/issues">github.com/swbehan/swbehan.github.io</a>.</p>
