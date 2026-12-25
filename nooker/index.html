@@ -19,7 +19,7 @@
 <h2 id="websites">For website owners</h2>
 <p>If <code>Nooker/1.0</code> is in your logs, Nooker was looking for the results of a race the club ran. It reads a handful of public results pages or PDFs per meet, picks out the club's own runners, and posts a short shoutout for up to three of them in the club's private Slack. Only those runners' rows are sent to Anthropic's Claude API to write it. It doesn't republish results or keep copies of pages.</p>
 <ul>
-<li>It always names itself and never poses as a browser, signs in, or calls a site's API.</li>
+<li>It always names itself and never poses as a browser or signs in. It uses only an API a site offers publicly (RunSignup's), never a site's internal addresses.</li>
 <li>It obeys <code>robots.txt</code> and <code>Crawl-delay</code> (token <code>Nooker</code>).</li>
 <li>It doesn't read sites whose terms of use forbid automated access.</li>
 <li>A link a club officer posts by hand is opened at their request without checking <code>robots.txt</code>, unless the file names Nooker or the site's terms forbid bots.</li>
